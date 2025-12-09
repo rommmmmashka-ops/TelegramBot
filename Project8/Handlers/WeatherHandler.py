@@ -5,7 +5,18 @@ from telebot.types import Message, CallbackQuery
 
 
 def register_weather_handlers(bot, get_weather_today, get_weather_tomorrow, get_weather_week):
+    
+    @bot.message_handler(func=lambda msg: msg.text == "Назад")
+    def go_back(message):
+        chat_id = message.chat.id
 
+        if chat_id not in user_state:
+            user_state[chat_id] = {}
+
+        user_state[chat_id]["stage"] = "choose_district"
+        district(bot, message)
+        return
+    
     @bot.message_handler(func=lambda msg: msg.text and user_state.get(msg.chat.id, {}).get("stage") == "choose_city")
     def after_city_input(message: Message):
         chat_id = message.chat.id
@@ -46,13 +57,4 @@ def register_weather_handlers(bot, get_weather_today, get_weather_tomorrow, get_
         bot.answer_callback_query(call.id)
         bot.send_message(call.message.chat.id, weather)
     
-    @bot.message_handler(func=lambda msg: msg.text == "Назад")
-    def go_back(message):
-        chat_id = message.chat.id
-
-        if chat_id not in user_state:
-            user_state[chat_id] = {}
-
-        user_state[chat_id]["stage"] = "choose_district"
-        district(bot, message)
-        return
+    

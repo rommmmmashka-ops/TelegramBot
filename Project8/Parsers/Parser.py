@@ -8,7 +8,7 @@ from Parsers.CityFinder import find_city_url
 
 def get_week_weather(city: str, district: str, region: str):
     
-    url = f"{find_city_url(city, district, region)}month/"
+    url = f"{find_city_url(city, district, region)}weekly/"
     
     if not url:
         return "Не вдалося отримати дані. Можливо, такого міста не існує."
@@ -22,7 +22,7 @@ def get_week_weather(city: str, district: str, region: str):
     soup = BeautifulSoup(page.text, "html.parser")
     
 
-    week = soup.find("div", class_="widget-with-header")
+    week = soup.find("div", class_="widget-body")
     
     
     days = week.find_all(class_="day")
@@ -32,8 +32,9 @@ def get_week_weather(city: str, district: str, region: str):
     #print(days_sorted)
     
     
-    maxtemps = week.find_all("div", class_="maxt")
-    mintemps = week.find_all("div", class_="mint")
+    temps = week.find("div", class_="widget-row-chart-temperature-air")
+    maxtemps = temps.find_all("div", class_="maxt")
+    mintemps = temps.find_all("div", class_="mint")
     #print(maxtemps)
     #print(mintemps)
     temps_sorted = []
