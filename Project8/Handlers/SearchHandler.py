@@ -1,10 +1,8 @@
-from telebot import types
 from telebot.types import ReplyKeyboardRemove
 from Keyboards.CityKeyboard import region_keyboard, district_keyboard
 from Data.Data import regions
 
-user_state = {}
-selected_region = {}
+user_state = {}
 
 
 def district(bot, message):
